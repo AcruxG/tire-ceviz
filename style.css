@@ -106,11 +106,15 @@ dd{margin:0}
 @keyframes cevir{from{transform:translateY(0)}}
 
 
-.sak{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px clamp(28px,6vw,96px);align-items:center}
-.sak h2{margin-bottom:12px}.sak h3{margin-top:8px}.sak h3+p{margin-top:-10px}
-.foto{position:relative}
-.kirp{overflow:hidden;border-radius:var(--r);aspect-ratio:8/9}
-.kirp img{width:100%;height:120%;margin-top:-10%;object-fit:cover;object-position:28% 50%}
+/* Yazılar sayfası */
+.yazilar{list-style:none;margin:clamp(28px,4vw,48px) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,5vw,64px) clamp(20px,3vw,40px)}
+.yazilar a{display:grid;gap:12px;text-decoration:none}
+.yazilar h2{font-size:clamp(24px,2.2vw,32px);line-height:1.12;margin-top:6px}
+.yazilar a:hover h2{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.kirp{overflow:hidden;border-radius:var(--r);aspect-ratio:3/2;background:var(--kayisi)}
+.kirp img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--e)}
+.kirp.sade img{object-fit:contain;padding:6%}
+.yazilar a:hover img{transform:scale(1.04)}
 
 /* Sipariş kartı: yazı ve form düz zeminde, çuval arkada */
 .bant>.ic{display:grid;align-content:center;padding:clamp(110px,18vh,180px) var(--pay) clamp(48px,10vh,110px)}
@@ -227,7 +231,7 @@ th{font:700 17px/1.45 var(--baslik)}
   .baslik h1{font-size:clamp(40px,7.4vw,60px)}
   .serit{width:calc(100% - 44px);font-size:15px}
   .serit li{padding:0 6px;text-wrap:balance}
-  .iki,.kesit,.sak,.sss,footer .ust{grid-template-columns:minmax(0,1fr)}
+  .iki,.kesit,.yazilar,.sss,footer .ust{grid-template-columns:minmax(0,1fr)}
   .nesne{margin-inline:-6px}
   footer{position:static}
 }
