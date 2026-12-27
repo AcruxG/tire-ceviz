@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#E7F0D6">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=959414e9">
+<link rel="stylesheet" href="style.css?v=dc2f261f">
 </head>
 <body>
 <a class="atla" href="#ana">İçeriğe geç</a>
@@ -45,10 +45,13 @@
     <div class="harita">
       <picture><source media="(max-width:820px)" srcset="foto/harita-dik.webp" width="1100" height="1375"><img src="foto/harita.webp" width="2400" height="1200" alt="Kabartma harita: kuzeyde Küçük Menderes Ovası, dağın dibinde Tire, güneyde Güme Dağı ve dağın üstünde arazinin yaklaşık yeri" loading="lazy"></picture>
       <h2 id="yb" data-satir>Güme Dağı’nda, 1.000 metrede.</h2>
-      <span class="etiket nokta" style="--x:47.2%;--y:32.3%;--mx:51.0%;--my:38.1%">Tire</span>
-      <span class="etiket dag" style="--x:70.0%;--y:67.8%;--mx:51.2%;--my:91.2%">Güme Dağı</span>
-      <span class="etiket ova" style="--x:77.3%;--y:20.4%;--mx:72.4%;--my:27.3%">Küçük Menderes Ovası</span>
-      <span class="etiket arazi" style="--x:46.7%;--y:73.7%;--mx:50.0%;--my:67.3%">Arazimiz</span>
+      <button type="button" class="etiket nokta" style="--x:47.2%;--y:32.3%;--mx:51.0%;--my:38.1%" data-uv=".4835 .219" aria-pressed="false" data-bilgi="İlçe merkezi. Ovanın güney kıyısında, yaklaşık 110 metre yükseklikte.">Tire</button>
+      <button type="button" class="etiket dag" style="--x:70.0%;--y:67.8%;--mx:51.2%;--my:91.2%" data-uv=".825 .5341" aria-pressed="false" data-bilgi="Tire’nin güneyinde uzanır, Aydın Dağları’nın bir parçasıdır.">Güme Dağı</button>
+      <button type="button" class="etiket ova" style="--x:77.3%;--y:20.4%;--mx:72.4%;--my:27.3%" data-uv=".775 .0753" aria-pressed="false" data-bilgi="Küçük Menderes Nehri’nin suladığı ova. Tire’nin kuzeyinde kalır.">Küçük Menderes Ovası</button>
+      <button type="button" class="etiket arazi" style="--x:46.7%;--y:73.7%;--mx:50.0%;--my:67.3%" data-uv=".475 .5867" aria-pressed="false" data-bilgi="Güme Dağı’nda, yaklaşık 1.000&nbsp;metre yükseklikte. Haritadaki yer yaklaşıktır.">Arazimiz</button>
+      <div class="bilgikutu" aria-live="polite" hidden><b></b><p></p><button type="button" aria-label="Bilgiyi kapat">×</button></div>
+      <div class="hdugme"><button type="button" class="pusula" aria-label="Başlangıç görünümüne dön"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l5 10H7z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 21l4.4-9H7.6z"/></svg></button><button type="button" data-h="+" aria-label="Yakınlaştır">+</button><button type="button" data-h="-" aria-label="Uzaklaştır">−</button></div>
+      <p class="ipucu">Sürükleyerek döndürülebilir</p>
     </div>
   </section>
 
@@ -111,5 +114,6 @@
   <nav class="yasallar" aria-label="Yasal bilgiler"><a href="yasal.html#iletisim">İletişim</a><a href="yasal.html#rehber">İşlem rehberi</a><a href="yasal.html#satis">Satış, teslimat ve iade</a><a href="yasal.html#kvkk">KVKK aydınlatma metni</a><a href="yasal.html#cerez">Çerezler</a></nav></div>
 </footer>
 <script src="site.js?v=1e7cb17d"></script>
+<script src="harita.js?v=877c0ee6"></script>
 </body>
 </html>

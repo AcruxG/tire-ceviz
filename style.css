@@ -106,17 +106,37 @@ dd{margin:0}
 @keyframes cevir{from{transform:translateY(0)}}
 
 
-/* Kabartma harita: etiketlerin yeri enlem ve boylamdan hesaplandı (--x --y geniş, --mx --my dar ekran) */
-.harita{position:relative;overflow:hidden;border-radius:var(--r);background:#FCF1CD}
-.harita img{width:100%;height:auto}
-.harita h2{position:absolute;top:clamp(20px,3.2vw,44px);left:clamp(18px,3.2vw,44px);max-width:12em}
-.etiket{position:absolute;left:var(--x);top:var(--y);translate:-50% -50%;font:700 20px/1.1 var(--baslik);letter-spacing:-.015em;white-space:nowrap}
-.etiket.nokta{translate:18px -50%;font-size:26px;font-weight:800}
-.etiket.nokta::before{content:"";position:absolute;left:-26px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--agac);box-shadow:0 0 0 5px var(--kagit)}
-.etiket.dag{font-size:clamp(24px,2.6vw,36px);font-weight:800}
-/* Arazi: yaklaşık bölge, kesin nokta değil. Kesin yere geçmek için konum değişir, daire küçülür. */
-.etiket.arazi{display:grid;place-items:center;width:13%;min-width:104px;aspect-ratio:1;border-radius:50%;background:radial-gradient(#FFF1C2f2 25%,#FBE19Bb3 70%,#FBE19B80);border:2px solid #FFFAF0;box-shadow:0 0 0 clamp(8px,1vw,14px) #FFFAF040;font-weight:800;font-size:clamp(17px,1.6vw,22px)}
-.etiket.ova{font:500 16px/1.2 var(--metin);letter-spacing:0}
+/* Harita. Önce düz görsel durur (--x --y geniş, --mx --my dar ekran); harita.js üç boyutlu modeli açınca .acik eklenir. */
+.harita{position:relative;overflow:hidden;border-radius:var(--r);background:linear-gradient(#FFFAF0,#FCF1CD);aspect-ratio:2;isolation:isolate}
+.harita picture,.harita picture img,.harita canvas{position:absolute;inset:0;width:100%;height:100%}
+.harita picture img{object-fit:cover}
+.harita.acik picture{visibility:hidden}
+.harita canvas{cursor:grab;touch-action:pan-y pinch-zoom;animation:in .5s var(--e)}
+.harita canvas:active{cursor:grabbing}
+.harita canvas:focus-visible{outline-offset:-5px;border-radius:var(--r)}
+.harita h2{position:absolute;z-index:2;top:clamp(20px,3.2vw,44px);left:clamp(18px,3.2vw,44px);max-width:12em;pointer-events:none}
+.etiket{position:absolute;z-index:1;left:var(--x);top:var(--y);translate:-50% -50%;min-height:36px;padding:0 13px;border:0;border-radius:12px;background:var(--kagit);color:var(--agac);font:700 16px/1.1 var(--baslik);letter-spacing:-.01em;white-space:nowrap;cursor:pointer;transition:background .2s}
+.etiket:hover,.hdugme button:hover{background:var(--yesil)}
+.etiket[aria-pressed=true]{background:var(--agac);color:var(--kagit);z-index:2}
+/* Modelde etiket, yerin üstünde ince bir direkle durur */
+.acik .etiket{translate:-50% calc(-100% - 30px)}
+.acik .etiket::before{content:"";position:absolute;left:calc(50% - 1px);top:100%;width:2px;height:30px;background:var(--agac)}
+.acik .etiket::after{content:"";position:absolute;left:calc(50% - 5px);top:calc(100% + 25px);width:10px;height:10px;border-radius:50%;background:var(--agac);box-shadow:0 0 0 3px var(--kagit)}
+.etiket.arazi{background:var(--gunes)}
+.etiket.arazi:hover{background:var(--yesil)}
+.etiket.arazi[aria-pressed=true]{background:var(--agac)}
+.bilgikutu{position:absolute;z-index:3;left:clamp(12px,2.4vw,28px);bottom:clamp(12px,2.4vw,28px);width:min(330px,100% - 96px);padding:16px 48px 18px 20px;border-radius:16px;background:var(--kagit);animation:in .35s var(--e)}
+.bilgikutu b{font:800 20px/1.25 var(--baslik);letter-spacing:-.015em}
+.bilgikutu p{margin-top:4px;font-size:16px;line-height:1.45}
+.bilgikutu button{position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;background:none;color:inherit;font:500 24px/1 var(--metin);cursor:pointer}
+.hdugme{position:absolute;z-index:3;right:clamp(12px,2.4vw,28px);bottom:clamp(12px,2.4vw,28px);display:none;gap:8px}
+.acik .hdugme{display:grid}
+.hdugme button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:14px;background:var(--kagit);color:var(--agac);font:700 22px/1 var(--baslik);cursor:pointer;transition:background .2s}
+.pusula svg{width:24px;height:24px}
+.ipucu{position:absolute;left:clamp(18px,3.2vw,44px);bottom:clamp(16px,2.6vw,32px);font-size:15px;pointer-events:none;opacity:0;transition:opacity .4s}
+.acik .ipucu{opacity:1}
+.denendi .ipucu,.bilgikutu:not([hidden])~.ipucu{opacity:0}
+
 /* Yazılar sayfası */
 .yazilar{list-style:none;margin:clamp(28px,4vw,48px) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,5vw,64px) clamp(20px,3vw,40px)}
 .yazilar a{display:grid;gap:12px;text-decoration:none}
@@ -238,8 +258,10 @@ th{font:700 17px/1.45 var(--baslik)}
   .acilis .sabitle{background:#14261A}
   .acilis .sabitle img{height:66%;object-position:22% 50%}
   .acilis .sabitle::after{background:linear-gradient(#14261A00 40%,#14261A 65.8%)}
+  .harita{aspect-ratio:4/5}
   .etiket{left:var(--mx);top:var(--my)}
-  .etiket.ova{font-size:14px}
+  .etiket{font-size:15px;padding:0 11px}
+  .acik .etiket.ova{display:none}
   .baslik{align-content:end;padding:72px 22px 32px}
   .baslik h1{font-size:clamp(40px,7.4vw,60px)}
   .serit{width:calc(100% - 44px);font-size:15px}
@@ -250,6 +272,6 @@ th{font:700 17px/1.45 var(--baslik)}
 }
 
 @media(max-width:430px){.menuac{font-size:0;gap:0}}
-@media(max-width:350px){.etiket.ova{display:none}header img{height:29px}.ustdugme .dugme{padding:0 8px}}
+@media(max-width:350px){header img{height:29px}.ustdugme .dugme{padding:0 8px}}
 @media(max-height:700px){footer{position:static}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
