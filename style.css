@@ -106,36 +106,25 @@ dd{margin:0}
 @keyframes cevir{from{transform:translateY(0)}}
 
 
-/* Harita. Önce düz görsel durur (--x --y geniş, --mx --my dar ekran); harita.js üç boyutlu modeli açınca .acik eklenir. */
-.harita{position:relative;overflow:hidden;border-radius:var(--r);background:linear-gradient(#FFFAF0,#FCF1CD);aspect-ratio:2;isolation:isolate}
-.harita picture,.harita picture img,.harita canvas{position:absolute;inset:0;width:100%;height:100%}
-.harita picture img{object-fit:cover}
-.harita.acik picture{visibility:hidden}
-.harita canvas{cursor:grab;touch-action:pan-y pinch-zoom;animation:in .5s var(--e)}
-.harita canvas:active{cursor:grabbing}
-.harita canvas:focus-visible{outline-offset:-5px;border-radius:var(--r)}
-.harita h2{position:absolute;z-index:2;top:clamp(20px,3.2vw,44px);left:clamp(18px,3.2vw,44px);max-width:12em;pointer-events:none}
-.etiket{position:absolute;z-index:1;left:var(--x);top:var(--y);translate:-50% -50%;min-height:36px;padding:0 13px;border:0;border-radius:12px;background:var(--kagit);color:var(--agac);font:700 16px/1.1 var(--baslik);letter-spacing:-.01em;white-space:nowrap;cursor:pointer;transition:background .2s}
-.etiket:hover,.hdugme button:hover{background:var(--yesil)}
-.etiket[aria-pressed=true]{background:var(--agac);color:var(--kagit);z-index:2}
-/* Modelde etiket, yerin üstünde ince bir direkle durur */
-.acik .etiket{translate:-50% calc(-100% - 30px)}
-.acik .etiket::before{content:"";position:absolute;left:calc(50% - 1px);top:100%;width:2px;height:30px;background:var(--agac)}
-.acik .etiket::after{content:"";position:absolute;left:calc(50% - 5px);top:calc(100% + 25px);width:10px;height:10px;border-radius:50%;background:var(--agac);box-shadow:0 0 0 3px var(--kagit)}
-.etiket.arazi{background:var(--gunes)}
-.etiket.arazi:hover{background:var(--yesil)}
-.etiket.arazi[aria-pressed=true]{background:var(--agac)}
-.bilgikutu{position:absolute;z-index:3;left:clamp(12px,2.4vw,28px);bottom:clamp(12px,2.4vw,28px);width:min(330px,100% - 96px);padding:16px 48px 18px 20px;border-radius:16px;background:var(--kagit);animation:in .35s var(--e)}
-.bilgikutu b{font:800 20px/1.25 var(--baslik);letter-spacing:-.015em}
-.bilgikutu p{margin-top:4px;font-size:16px;line-height:1.45}
-.bilgikutu button{position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;background:none;color:inherit;font:500 24px/1 var(--metin);cursor:pointer}
-.hdugme{position:absolute;z-index:3;right:clamp(12px,2.4vw,28px);bottom:clamp(12px,2.4vw,28px);display:none;gap:8px}
-.acik .hdugme{display:grid}
-.hdugme button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:14px;background:var(--kagit);color:var(--agac);font:700 22px/1 var(--baslik);cursor:pointer;transition:background .2s}
-.pusula svg{width:24px;height:24px}
-.ipucu{position:absolute;left:clamp(18px,3.2vw,44px);bottom:clamp(16px,2.6vw,32px);font-size:15px;pointer-events:none;opacity:0;transition:opacity .4s}
-.acik .ipucu{opacity:1}
-.denendi .ipucu,.bilgikutu:not([hidden])~.ipucu{opacity:0}
+/* Güme Dağı silüeti. Sahne, dar ekranda arazinin sütununa (--o) ortalanır. Sırtlar site.js ile ekrana gelince yükselir. */
+.manzara{position:relative;overflow:hidden;border-radius:var(--r);aspect-ratio:2;isolation:isolate;background:linear-gradient(var(--kayisi),var(--tereyag) 60%)}
+.manzara h2{position:absolute;z-index:3;top:clamp(20px,3.2vw,44px);left:clamp(18px,3.2vw,44px);max-width:9em}
+.sahne{position:absolute;top:0;left:0;width:100%;aspect-ratio:2}
+.sahne svg{display:block;width:100%;height:100%;overflow:visible}
+.boy{position:absolute;z-index:1;border-left:2px dashed var(--kagit);translate:-1px 0}
+.yer{position:absolute;z-index:2;translate:-50% calc(-100% - 14px);padding:9px 14px;border-radius:12px;background:var(--gunes);font:700 16px/1.1 var(--baslik);letter-spacing:-.01em;white-space:nowrap;text-align:center}
+.yer b{display:block;font:800 clamp(22px,2.3vw,32px)/1.05 var(--baslik);letter-spacing:-.03em}
+.yer::after{content:"";position:absolute;left:50%;top:calc(100% + 14px);width:12px;height:12px;translate:-50% -50%;border-radius:50%;background:var(--agac);box-shadow:0 0 0 4px var(--kagit)}
+.yer.ilce{translate:22px -50%;background:var(--kagit)}
+.yer.ilce::after{left:-22px;top:50%}
+.yer.ilce b{display:inline;margin-left:8px;font:inherit}
+.manzara.bekle svg path[style]{transform:translateY(420px)}
+.manzara.bekle :is(.boy,.yer){opacity:0}
+.manzara.bekle .boy{clip-path:inset(100% -2px 0)}
+.manzara.yuksel svg path[style]{transition:transform 1.2s calc(var(--i)*.09s) var(--e)}
+.manzara.yuksel .ilce{transition:opacity .4s .7s}
+.manzara.yuksel .boy{transition:clip-path .8s .9s var(--e),opacity .1s .9s}
+.manzara.yuksel .yer:not(.ilce){transition:opacity .4s 1.5s}
 
 /* Yazılar sayfası */
 .yazilar{list-style:none;margin:clamp(28px,4vw,48px) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,5vw,64px) clamp(20px,3vw,40px)}
@@ -258,10 +247,8 @@ th{font:700 17px/1.45 var(--baslik)}
   .acilis .sabitle{background:#14261A}
   .acilis .sabitle img{height:66%;object-position:22% 50%}
   .acilis .sabitle::after{background:linear-gradient(#14261A00 40%,#14261A 65.8%)}
-  .harita{aspect-ratio:4/5}
-  .etiket{left:var(--mx);top:var(--my)}
-  .etiket{font-size:15px;padding:0 11px}
-  .acik .etiket.ova{display:none}
+  .manzara{aspect-ratio:4/5}
+  .sahne{width:auto;height:100%;left:50%;translate:calc(-1*var(--o)) 0}
   .baslik{align-content:end;padding:72px 22px 32px}
   .baslik h1{font-size:clamp(40px,7.4vw,60px)}
   .serit{width:calc(100% - 44px);font-size:15px}
@@ -275,3 +262,4 @@ th{font:700 17px/1.45 var(--baslik)}
 @media(max-width:350px){header img{height:29px}.ustdugme .dugme{padding:0 8px}}
 @media(max-height:700px){footer{position:static}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:360px){.manzara{aspect-ratio:5/8}}

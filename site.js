@@ -87,6 +87,15 @@ if (document.getElementById('form')) {
       if (g.target.matches('[data-satir]')) ac(g.target);
       else g.target.classList.add('cevir');
     }));
+    // Dağ sırtları, çizim ekranın içine girince sırayla yükselir
+    const dag = document.querySelector('.manzara');
+    if (dag) {
+      dag.classList.add('bekle');
+      new IntersectionObserver((l, o) => {
+        if (!l.some(g => g.isIntersecting)) return;
+        o.disconnect(); dag.classList.add('yuksel'); dag.classList.remove('bekle');
+      }, { rootMargin: '0px 0px -30% 0px' }).observe(dag);
+    }
     document.fonts.ready.then(() => hepsi('[data-satir],.sayilar b').forEach(e => goz.observe(e)));
   }
 }
