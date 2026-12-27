@@ -157,7 +157,7 @@
     kutu.querySelector('[data-h="-"]').addEventListener('click', () => yakin(1 / .75));
     kutu.querySelector('.pusula').addEventListener('click', () => { sec(null); hedef = ev(); kam.yon %= Math.PI * 2; iste(); });
     odak = y => {
-      if (y) { const [x, yy, z] = y.p; hedef = { ...hedef, x: x * .8, y: Math.min(yy, 1.6), z: z * .8, uzak: Math.min(hedef.uzak, .62) }; }
+      if (y) { const [x, yy, z] = y.p; hedef = { ...hedef, x: x * .8, y: Math.min(yy, 1.6) + .5, z: z * .8, uzak: Math.min(hedef.uzak, .76) }; }
       else hedef = { ...ev(), yon: hedef.yon, egim: hedef.egim };
       iste();
     };
